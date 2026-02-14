@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Johana ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(to bottom,#cfe9ff,#e8f4ff);
+    overflow:hidden;
+    text-align:center;
+    padding:20px;
+}
+
+#contenido, #pantallaMusica, #cartaContainer{
+    display:none;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#si{
+    background-color:#ff1a1a;
+    color:white;
+}
+
+#no{
+    background-color:#cccccc;
+}
+
+#claveContainer{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+input{
+    padding:10px;
+    font-size:16px;
+    border-radius:8px;
+    border:1px solid #aaa;
+    text-align:center;
+}
+
+/* ❤️ CORAZONES ROJOS */
+.corazon{
+    position:absolute;
+    color:#ff0000;
+    font-size:20px;
+    animation:flotar 5s linear infinite;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+
+#carta{
+    max-width:600px;
+    font-size:18px;
+    white-space:pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<h2 id="tituloClave">Ingresa la clave 🔐</h2>
+
+<div id="claveContainer">
+    <input type="password" id="claveInput" placeholder="Escribe la clave">
+    <button onclick="verificarClave()">Entrar</button>
+</div>
+
+<div id="pantallaMusica">
+    <h2>Tengo algo especial para ti ❤️</h2>
+    <button onclick="iniciarExperiencia()">¿Quieres escucharlo? ❤️</button>
+</div>
+
+<div id="contenido">
+    <h1>Johana ❤️</h1>
+    <h2>¿Quieres ser mi San Valentín? ❤️</h2>
+
+    <button id="si" onclick="mostrarCarta()">Sí ❤️</button>
+    <button id="no">No 😢</button>
+</div>
+
+<div id="cartaContainer">
+    <h2>Para ti ❤️</h2>
+    <div id="carta"></div>
+</div>
+
+<audio id="musica">
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let botonNo = document.getElementById("no");
+let botonSi = document.getElementById("si");
+let musica = document.getElementById("musica");
+
+let cartaTexto = `Johana,
+
+Hoy es San Valentín, y aunque estamos tomando distancia,
+no podía dejar pasar el día sin decirte algo que nace
+desde lo más profundo de mí.
+
+He estado reflexionando mucho. Entendí que mis actitudes
+te hicieron daño y que en varios momentos no te di el cuidado
+y la atención que merecías. No quiero justificarme, quiero asumirlo.
+Me duele saber que te fallé.
+
+Este tiempo me ha servido para mirarme con honestidad.
+No quiero cambiar solo para recuperarte, quiero cambiar
+porque entendí que necesito ser una mejor versión de mí,
+contigo o sin ti.
+
+Pero la verdad es que mi deseo es poder construir algo
+más sano, más consciente y más fuerte a tu lado.
+
+Este tiempo me hizo pensar mucho.
+Y entendí que si te pierdo,
+no sería por falta de amor,
+sino por no haber sabido demostrarlo.
+
+No prometo perfección.
+Prometo intención.
+Prometo esfuerzo.
+Prometo crecer.
+
+No te escribo para presionarte, ni para exigirte una respuesta.
+Solo quería recordarte que te amo, que te respeto,
+y que estoy trabajando en mí de verdad.
+
+Gracias por todo lo que hemos vivido.
+Siempre voy a valorar lo que significas para mí.`;
+
+let i = 0;
+
+// 🔐 CLAVE
+function verificarClave(){
+    let clave = document.getElementById("claveInput").value;
+
+    if(clave === "0112"){
+        document.getElementById("claveContainer").style.display = "none";
+        document.getElementById("tituloClave").style.display="none";
+        document.getElementById("pantallaMusica").style.display="block";
+    }else{
+        alert("Clave incorrecta 💔");
+    }
+}
+
+// 🎵 INICIAR EXPERIENCIA
+function iniciarExperiencia(){
+    document.getElementById("pantallaMusica").style.display="none";
+    document.getElementById("contenido").style.display="block";
+    musica.play();
+    iniciarCorazones();
+}
+
+// ❌ BOTÓN NO INFINITO
+botonNo.addEventListener("mouseover", function(){
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+
+    botonNo.style.position = "absolute";
+    botonNo.style.left = x + "px";
+    botonNo.style.top = y + "px";
+
+    let size = parseFloat(window.getComputedStyle(botonSi).fontSize);
+    botonSi.style.fontSize = (size + 2) + "px";
+});
+
+// ❤️ MOSTRAR CARTA
+function mostrarCarta(){
+    document.getElementById("contenido").style.display="none";
+    document.getElementById("cartaContainer").style.display="block";
+    escribirCarta();
+}
+
+// ✍️ EFECTO ESCRITURA
+function escribirCarta(){
+    if(i < cartaTexto.length){
+        document.getElementById("carta").innerHTML += cartaTexto.charAt(i);
+        i++;
+        setTimeout(escribirCarta, 40);
+    }
+}
+
+// ❤️ CORAZONES ROJOS
+function iniciarCorazones(){
+    setInterval(()=>{
+        let corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerHTML = "❤️";
+        corazon.style.left = Math.random()*100 + "vw";
+        corazon.style.fontSize = (15 + Math.random()*20) + "px";
+
+        document.body.appendChild(corazon);
+
+        setTimeout(()=>{
+            corazon.remove();
+        },5000);
+
+    },500);
+}
+
+</script>
+
+</body>
+</html>
